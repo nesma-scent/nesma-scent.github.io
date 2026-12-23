@@ -1,0 +1,26 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NESMA app</title>
+<script>
+/* Smart QR: send each phone to the right place.
+   LIVE = false while the app is not public yet (everyone goes to the
+   landing page, which asks them to message us on WhatsApp).
+   When an app goes live in a store, set its flag to true. */
+var ANDROID_LIVE = false;
+var IOS_LIVE = false;
+var PLAY = "https://play.google.com/store/apps/details?id=com.nesma.nesma";
+var APPSTORE = "https://apps.apple.com/app/id6846180746";
+var LANDING = "./";
+(function () {
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
+  var android = /Android/i.test(ua);
+  var to = LANDING;
+  if (android && ANDROID_LIVE) to = PLAY;
+  else if (ios && IOS_LIVE) to = APPSTORE;
+  location.replace(to);
+})();
+</script>
+<style>body{margin:0;background:#121212;color:#EFE7DC;font-family:system-ui,sans-serif;text-align:center;padding:60px 20px}a{color:#B8935A}</style>
+</head><body>
+<p>NESMA</p>
+<p><a href="./">فتح الصفحة · פתיחת העמוד · Open</a></p>
+</body></html>
